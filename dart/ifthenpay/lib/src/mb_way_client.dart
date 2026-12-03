@@ -17,8 +17,8 @@ part of '../ifthenpay.dart';
 /// Redirects are not followed. Native transports report them as
 /// [MbWayHttpException]; browser transports may report them as a sanitized
 /// [MbWayTransportException].
-final class MbWayClient {
-  MbWayClient({
+final class MbWayClient_ {
+  MbWayClient_({
     required String mbWayKey,
     http.Client Function()? httpClientFactory,
   }) : _mbWayKey = mbWayKey,

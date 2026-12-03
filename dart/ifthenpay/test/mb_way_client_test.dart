@@ -687,8 +687,8 @@ final _invalidResponse = throwsA(
   ),
 );
 
-MbWayClient _makeClient({String mbWayKey = fakeMbWayKey}) {
-  final client = MbWayClient(
+MbWayClient_ _makeClient({String mbWayKey = fakeMbWayKey}) {
+  final client = MbWayClient_(
     mbWayKey: mbWayKey,
     httpClientFactory: FakeMbWayServer().clientFactory,
   );

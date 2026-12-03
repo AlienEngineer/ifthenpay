@@ -1,16 +1,14 @@
 part of ifthenpay;
 
 /// Defines a phone number with country code.
-///
-/// [countryCode] must be filled without any prefix (e.g. +)
 class PhoneNumber {
-  final String number;
-  final String countryCode;
+  final int number;
+  final int countryCode;
 
   PhoneNumber({
     /// The phone number
     required this.number,
-    // The country code without any + prefix
+    // The country code
     required this.countryCode,
   });
 }
