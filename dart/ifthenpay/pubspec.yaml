@@ -1,5 +1,5 @@
 name: ifthenpay
-description: "A new Flutter package project."
+description: "An Ifthenpay client for initiating MB WAY payments and looking up payment status."
 version: 0.0.1
 homepage:
 
@@ -10,6 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
