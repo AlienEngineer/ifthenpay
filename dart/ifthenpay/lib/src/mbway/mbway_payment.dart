@@ -1,18 +1,5 @@
 part of ifthenpay;
 
-/// Defines a phone number with country code.
-class PhoneNumber {
-  final int number;
-  final int countryCode;
-
-  PhoneNumber({
-    /// The phone number
-    required this.number,
-    // The country code
-    required this.countryCode,
-  });
-}
-
 /// Defines an MbWay Payment
 ///
 /// Required: [orderId], [amount], [phoneNumber]
@@ -36,4 +23,10 @@ class MbWayPayment {
     this.description,
     this.notificationUrl,
   });
+
+  Map<String, dynamic> toMap() => {
+    'orderId': orderId,
+    'amount': amount,
+    'phoneNumber': phoneNumber.toString(),
+  };
 }

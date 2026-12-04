@@ -17,18 +17,18 @@ enum MbWayInitiationStatus {
 }
 
 /// Status codes from status lookup.
-enum MbWayPaymentStatus {
+enum MbWayPaymentStatus_ {
   confirmed('000'),
   rejected('020'),
   expired('101'),
   declined('122'),
   unknown(null);
 
-  const MbWayPaymentStatus(this.code);
+  const MbWayPaymentStatus_(this.code);
 
   final String? code;
 
-  static MbWayPaymentStatus _fromCode(String code) =>
+  static MbWayPaymentStatus_ _fromCode(String code) =>
       values.firstWhere((value) => value.code == code, orElse: () => unknown);
 }
 
@@ -36,18 +36,18 @@ enum MbWayPaymentStatus {
 ///
 /// Store [requestId] to look up this transaction later. Except for [statusCode],
 /// response properties are optional in the published schema.
-final class MbWayPaymentResponse {
-  MbWayPaymentResponse._({required this.statusCode, this.amount, this.message, this.orderId, this.requestId});
+final class MbWayPaymentResponse_ {
+  MbWayPaymentResponse_._({required this.statusCode, this.amount, this.message, this.orderId, this.requestId});
 
   /// Parses the API's case-sensitive response keys.
   ///
   /// Throws [FormatException] for missing/non-string Status or mistyped fields.
-  factory MbWayPaymentResponse.fromJson(Map<String, dynamic> json) {
+  factory MbWayPaymentResponse_.fromJson(Map<String, dynamic> json) {
     final amount = json['Amount'];
     if (amount != null && amount is! num) {
       throw const FormatException('Invalid MB WAY amount field.');
     }
-    return MbWayPaymentResponse._(
+    return MbWayPaymentResponse_._(
       statusCode: _statusCode(json),
       amount: (amount as num?)?.toDouble(),
       message: _optionalString(json, 'Message'),
@@ -90,7 +90,7 @@ final class MbWayStatusResponse {
   /// Raw `UpdateAt` datetime; no timezone or date ordering is inferred.
   final String? updatedAt;
 
-  MbWayPaymentStatus get status => MbWayPaymentStatus._fromCode(statusCode);
+  MbWayPaymentStatus_ get status => MbWayPaymentStatus_._fromCode(statusCode);
 }
 
 String _statusCode(Map<String, dynamic> json) {

@@ -42,7 +42,7 @@ final class MbWayClient_ {
   /// Documented business failures are returned as response statuses.
   /// Throws [ArgumentError] for invalid input or [MbWayException] for
   /// transport, HTTP, or response-format failures.
-  Future<MbWayPaymentResponse> initiatePayment(MbWayPayment_ payment) async {
+  Future<MbWayPaymentResponse_> initiatePayment(MbWayPayment_ payment) async {
     _validateText(payment.orderId, 'orderId', maxLength: 15);
     if (!RegExp(r'^[0-9]+(?:\.[0-9]+)?$').hasMatch(payment.amount)) {
       throw ArgumentError('Must be a decimal string.', 'amount');
@@ -58,7 +58,7 @@ final class MbWayClient_ {
       _baseUri.resolve('mbway'),
       payment._toJson(_mbWayKey),
     );
-    return _decode(response, MbWayPaymentResponse.fromJson);
+    return _decode(response, MbWayPaymentResponse_.fromJson);
   }
 
   /// Looks up a payment by the request ID returned during initiation.

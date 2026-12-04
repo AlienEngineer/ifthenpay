@@ -107,7 +107,7 @@ void main() {
       requestId: payment.requestId!,
     );
     expect(response.statusCode, '000');
-    expect(response.status, MbWayPaymentStatus.confirmed);
+    expect(response.status, MbWayPaymentStatus_.confirmed);
     expect(response.message, 'Success');
     expect(response.requestId, 'request +&?#');
   });
@@ -136,7 +136,7 @@ void main() {
     final payment = await client.initiatePayment(_payment());
     final status = await client.getPaymentStatus(requestId: payment.requestId!);
 
-    expect(status.status, MbWayPaymentStatus.confirmed);
+    expect(status.status, MbWayPaymentStatus_.confirmed);
     expect(status.requestId, '1');
   });
 
@@ -166,7 +166,7 @@ void main() {
 
     final status = await client.getPaymentStatus(requestId: '1');
     expect(status.requestId, '1');
-    expect(status.status, MbWayPaymentStatus.confirmed);
+    expect(status.status, MbWayPaymentStatus_.confirmed);
   });
 
   for (final entry in [
@@ -235,38 +235,38 @@ void main() {
     (
       requestId: '1',
       code: '000',
-      status: MbWayPaymentStatus.confirmed,
+      status: MbWayPaymentStatus_.confirmed,
       message: 'Success',
     ),
     (
       requestId: '3',
       code: '020',
-      status: MbWayPaymentStatus.rejected,
+      status: MbWayPaymentStatus_.rejected,
       message: 'Payment rejected',
     ),
     (
       requestId: '4',
       code: '101',
-      status: MbWayPaymentStatus.expired,
+      status: MbWayPaymentStatus_.expired,
       message: 'Payment expired',
     ),
     (
       requestId: '5',
       code: '122',
-      status: MbWayPaymentStatus.declined,
+      status: MbWayPaymentStatus_.declined,
       message: 'Payment declined',
     ),
     // Not documented as pending by the status endpoint.
     (
       requestId: '6',
       code: '100',
-      status: MbWayPaymentStatus.unknown,
+      status: MbWayPaymentStatus_.unknown,
       message: 'Unknown payment status',
     ),
     (
       requestId: '7',
       code: 'future',
-      status: MbWayPaymentStatus.unknown,
+      status: MbWayPaymentStatus_.unknown,
       message: 'Unknown payment status',
     ),
   ]) {
@@ -321,7 +321,7 @@ void main() {
     final client = _makeClient();
     final status = await client.getPaymentStatus(requestId: '4');
     expect(status.requestId, '4');
-    expect(status.status, MbWayPaymentStatus.expired);
+    expect(status.status, MbWayPaymentStatus_.expired);
   });
 
   test('lookup 1 after lookup 4', () async {
@@ -329,7 +329,7 @@ void main() {
     await client.getPaymentStatus(requestId: '4');
     final status = await client.getPaymentStatus(requestId: '1');
     expect(status.requestId, '1');
-    expect(status.status, MbWayPaymentStatus.confirmed);
+    expect(status.status, MbWayPaymentStatus_.confirmed);
   });
 
   test('lookup 4 after lookups 4 and 1', () async {
@@ -338,7 +338,7 @@ void main() {
     await client.getPaymentStatus(requestId: '1');
     final status = await client.getPaymentStatus(requestId: '4');
     expect(status.requestId, '4');
-    expect(status.status, MbWayPaymentStatus.expired);
+    expect(status.status, MbWayPaymentStatus_.expired);
   });
 
   test('accepts null optional initiation response fields', () async {
@@ -358,7 +358,7 @@ void main() {
 
     final status = await client.getPaymentStatus(requestId: '10');
 
-    expect(status.status, MbWayPaymentStatus.confirmed);
+    expect(status.status, MbWayPaymentStatus_.confirmed);
     expect(status.requestId, '10');
     expect(status.message, isNull);
     expect(status.createdAt, isNull);
